@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IntimaCare - 女性私密處保養 AI 諮詢</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'warm-bg': '#F7F5F2',
+                        'warm-border': '#E5E0D8',
+                        'primary-coral': '#E88D87',
+                        'primary-coral-hover': '#D67C76',
+                        'warm-charcoal': '#4A4A4A',
+                        'warm-gray': '#6B6B6B',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* 自定義捲軸樣式 */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #F7F5F2;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #E88D87;
+            border-radius: 3px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #D67C76;
+        }
+
+        /* 訊息淡入動畫 */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .message-animate {
+            animation: fadeIn 0.3s ease-out;
+        }
+    </style>
+</head>
+<body class="bg-warm-bg min-h-screen">
+
+    <!-- 主容器 - 21st.dev 雙欄佈局 -->
+    <div class="flex h-screen">
+
+        <!-- 左側邊欄 - 歷史紀錄與症狀追蹤 -->
+        <aside class="w-80 bg-white border-r border-warm-border flex flex-col">
+
+            <!-- Logo 區域 -->
+            <div class="p-6 border-b border-warm-border">
+                <h1 class="text-2xl font-bold text-warm-charcoal tracking-tight">💕 IntimaCare</h1>
+                <p class="text-sm text-warm-gray mt-1">妳的專屬私密健康顧問</p>
+            </div>
+
+            <!-- 症狀追蹤面板 -->
+            <div class="flex-1 overflow-y-auto custom-scrollbar p-6">
+                <div class="bg-warm-bg rounded-2xl p-4 border border-warm-border shadow-sm">
+                    <h3 class="text-base font-semibold text-warm-charcoal mb-4 tracking-tight">📋 症狀追蹤</h3>
+
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center py-2 border-b border-stone-200 last:border-0">
+                            <span class="text-sm text-warm-gray">分泌物顏色</span>
+                            <span class="text-sm font-medium text-primary-coral" id="symptom-color">-</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2 border-b border-stone-200 last:border-0">
+                            <span class="text-sm text-warm-gray">分泌物質地</span>
+                            <span class="text-sm font-medium text-primary-coral" id="symptom-texture">-</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2 border-b border-stone-200 last:border-0">
+                            <span class="text-sm text-warm-gray">分泌物氣味</span>
+                            <span class="text-sm font-medium text-primary-coral" id="symptom-smell">-</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2 border-b border-stone-200 last:border-0">
+                            <span class="text-sm text-warm-gray">感覺症狀</span>
+                            <span class="text-sm font-medium text-primary-coral" id="symptom-sensation">-</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2">
+                            <span class="text-sm text-warm-gray">排尿疼痛</span>
+                            <span class="text-sm font-medium text-primary-coral" id="symptom-urination">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 對話歷史紀錄區域 (預留) -->
+                <div class="mt-6">
+                    <h3 class="text-sm font-semibold text-warm-charcoal mb-3 tracking-tight">💬 對話紀錄</h3>
+                    <div class="text-xs text-warm-gray bg-white rounded-xl p-3 border border-warm-border">
+                        <p>目前對話進行中...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 底部資訊 -->
+            <div class="p-4 border-t border-warm-border">
+                <p class="text-xs text-warm-gray text-center">
+                    🤖 Powered by Gemini 2.5 Flash
+                </p>
+            </div>
+
+        </aside>
+
+        <!-- 右側主對話區域 -->
+        <main class="flex-1 flex flex-col bg-warm-bg">
+
+            <!-- 對話訊息區域 -->
+            <div id="chatMessages" class="flex-1 overflow-y-auto custom-scrollbar p-8 space-y-4">
+
+                <!-- AI 預設歡迎訊息 -->
+                <div class="flex justify-start message-animate">
+                    <div class="max-w-2xl">
+                        <div class="bg-white border border-stone-100 shadow-sm rounded-2xl rounded-tl-md p-5">
+                            <p class="text-stone-700 leading-relaxed">
+                                妳好，我是妳的專屬營養顧問。今天有什麼私密處的困擾想聊聊嗎？
+                            </p>
+                            <div class="mt-4 pt-4 border-t border-stone-100">
+                                <p class="text-xs text-warm-gray">
+                                    💡 妳可以放心地描述妳的症狀，我會用專業且溫暖的方式協助妳。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 輸入區域 - 浮動樣式 -->
+            <div class="p-6 bg-gradient-to-t from-warm-bg to-transparent">
+                <div class="max-w-4xl mx-auto">
+                    <div class="bg-white/80 backdrop-blur-md border border-stone-200 shadow-lg rounded-full px-6 py-3 flex items-center gap-3 focus-within:ring-2 focus-within:ring-primary-coral/20 focus-within:border-primary-coral transition-all">
+
+                        <textarea
+                            id="userInput"
+                            rows="1"
+                            placeholder="請描述妳的症狀，例如：下面很癢，而且有白色分泌物..."
+                            class="flex-1 bg-transparent border-0 focus:outline-none text-stone-700 placeholder-stone-400 resize-none leading-relaxed"
+                            style="max-height: 120px;"
+                        ></textarea>
+
+                        <button
+                            id="sendButton"
+                            class="bg-primary-coral hover:bg-primary-coral-hover text-white px-6 py-2 rounded-full font-medium transition-all hover:shadow-md active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+                        >
+                            <span id="sendButtonText">發送</span>
+                            <span id="sendButtonLoading" class="hidden">
+                                <svg class="animate-spin h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                </svg>
+                            </span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <p class="text-xs text-warm-gray text-center mt-3">
+                        ⚠️ 本系統僅供衛教諮詢，非醫療診斷。症狀嚴重請務必就醫。
+                    </p>
+                </div>
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
